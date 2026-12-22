@@ -1,0 +1,43 @@
+# Imagen del frontend: lint del Dockerfile y build. No publica la imagen.
+name: Docker
+
+on:
+  push:
+    branches: [main, develop, desarrollo]
+    paths:
+      - Dockerfile
+      - package.json
+      - pnpm-lock.yaml
+      - .github/workflows/docker.yml
+  pull_request:
+    branches: [main, develop, desarrollo]
+    paths:
+      - Dockerfile
+      - package.json
+      - pnpm-lock.yaml
+      - .github/workflows/docker.yml
+
+permissions:
+  contents: read
+
+jobs:
+  hadolint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: hadolint/hadolint-action@2332a7b74a6de0dda2e2221d575162eba76ba5e5 # v3.3.0
+        with:
+          dockerfile: Dockerfile
+          failure-threshold: error
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: hadolint
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build imagen
+        run: docker build -t portfolio-front:ci .

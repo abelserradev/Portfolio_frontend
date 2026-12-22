@@ -1,8 +1,8 @@
 # Gap matrix — code-audit Phase 0
 
-**Repo:** `C:\Users\aserra\OneDrive - VENEMERGENCIA AG, C.A\Documentos\buildforge\Portfolio_frontend`  
-**Stacks:** nextjs, reactjs, vitejs  
-**Dockerfiles:** 1 · **Lockfiles:** 1 · **pre-commit:** NO
+**Repo:** `C:\Users\aserra\OneDrive - VENEMERGENCIA AG, C.A\Documentos\buildforge\Portfolio_frontend`
+**Stacks:** nextjs, reactjs, vitejs
+**Dockerfiles:** 1 · **Lockfiles:** 1 · **pre-commit:** YES (`.pre-commit-config.yaml`; this matrix was stale)
 
 **Tests:** 16 unit (heuristic) · 1 integration
 

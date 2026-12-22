@@ -1,7 +1,7 @@
 # VIDEO PROMPT: Buildforge Portfolio Launch
 
-Estilo visual: **Cyber-Retro / Terminal / Clean Tech**  
-Duración objetivo: **~90–130 s** (placas con fade in/out, velos, scroll eased 60fps + chat real)  
+Estilo visual: **Cyber-Retro / Terminal / Clean Tech**
+Duración objetivo: **~90–130 s** (placas con fade in/out, velos, scroll eased 60fps + chat real)
 Salida grabada: `portfolio-launch-cyber-reel.webm` (playwright-cli)
 
 ## Escenas (guion)

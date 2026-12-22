@@ -2,8 +2,8 @@
 
 Documento de referencia (spec-anchored) para humanos y agentes: qué es el portafolio, a quién va dirigido, qué problema resuelve y cómo encaja con el ecosistema Buildforge.
 
-**Producción:** [portfolio.buildforge.work](https://portfolio.buildforge.work)  
-**Repositorios:** `Portfolio_frontend` (Next.js) + `Portfolio_backend` (FastAPI)  
+**Producción:** [portfolio.buildforge.work](https://portfolio.buildforge.work)
+**Repositorios:** `Portfolio_frontend` (Next.js) + `Portfolio_backend` (FastAPI)
 **Última revisión de contexto:** 2026-11-01
 
 ---

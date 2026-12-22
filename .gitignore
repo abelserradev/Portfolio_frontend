@@ -17,6 +17,9 @@ npm-shrinkwrap.json
 # testing
 /coverage
 
+# PID y logs de ./init.test
+.local/
+
 # next.js
 /.next/
 /out/

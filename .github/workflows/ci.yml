@@ -20,7 +20,7 @@ jobs:
   lint-build-audit:
     name: Lint, build y pnpm audit
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -37,6 +37,11 @@ jobs:
           node-version: "22"
           cache: pnpm
 
+      - name: Python (pre-commit)
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.14"
+
       - name: Instalar dependencias
         run: pnpm install --frozen-lockfile
         env:
@@ -44,6 +49,9 @@ jobs:
 
       - name: ESLint
         run: pnpm run lint
+
+      - name: Typecheck
+        run: pnpm exec tsc --noEmit
 
       - name: Vitest
         run: pnpm run test
@@ -53,3 +61,15 @@ jobs:
 
       - name: pnpm audit (falla en alto o crítico)
         run: pnpm audit --audit-level=high
+
+      - name: Shellcheck init.test
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+          shellcheck init.test
+
+      - name: pre-commit (mismos gates que el commit local)
+        run: |
+          # Versión fijada y solo wheels: el Quality Gate marca pip sin pin ni --only-binary.
+          python -m pip install --only-binary :all: "pip==26.3.1"
+          python -m pip install --only-binary :all: "pre-commit==4.7.0"
+          pre-commit run --all-files --show-diff-on-failure

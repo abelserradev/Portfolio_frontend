@@ -77,4 +77,3 @@ describe('useBuildforgeChat', () => {
     expect(result.current.cargando).toBe(false);
   });
 });
-

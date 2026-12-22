@@ -3,16 +3,30 @@
 ## Local hooks
 
 ```bash
+pip install pre-commit
 pre-commit install
 pre-commit install --hook-type pre-push
+# Or: ./init.test --hooks
 ```
 
-Pre-commit: gitleaks + ESLint on staged `.ts`/`.tsx` files.  
+Pre-commit: gitleaks, hygiene, ESLint on staged `.ts`/`.tsx`, `tsc --noEmit`, and `pnpm audit --audit-level=high` when `package.json` or `pnpm-lock.yaml` change.
 Pre-push: `pnpm run lint && pnpm test` (entry uses `bash -c` so the chain stays intact on Windows).
+`pnpm build` stays in CI, not on every push.
+
+## Local start
+
+`./init.test` starts only this frontend on port `3000`. It does not start the backend and does not call Coolify.
+
+- `./init.test --check` validates Node, pnpm and port `3000`
+- `./init.test --prod` builds and serves the production bundle
+- `./init.test --stop` stops only the process started by this script
+
+`.env.example` points `NEXT_PUBLIC_API_URL` at `http://localhost:8010/api/v1`. The local backend from the other repo listens on `8011`; change `.env.local` if the UI should call that API.
 
 ## GitHub Actions
 
-- **CI** — ESLint, Vitest, Next.js build, and `pnpm audit` on `main`, `develop`, `desarrollo`.
+- **CI** — ESLint, `tsc --noEmit`, Vitest, Next.js build, `pnpm audit` and pre-commit on `main`, `develop`, `desarrollo`.
+- **Docker** — hadolint and image build, without publishing the image.
 - **Deploy Coolify** — runs after a successful CI on `main`/`develop`, or via `workflow_dispatch`, on a **self-hosted** runner (`portfolio-coolify`) on the Coolify host.
 
 ### Self-hosted runner
