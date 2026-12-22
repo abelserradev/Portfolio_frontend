@@ -1,0 +1,199 @@
+#!/usr/bin/env bash
+# Arranque local solo del frontend. No levanta el backend y no llama a Coolify.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT"
+
+FRONT_PORT="${FRONT_PORT:-3000}"
+STATE_DIR="${ROOT}/.local"
+PID_FILE="${STATE_DIR}/frontend.pid"
+LOG_FILE="${STATE_DIR}/frontend.log"
+MODE="dev"
+
+usage() {
+  cat <<'EOF'
+Uso: ./init.test [--check|--hooks|--stop|--prod]
+  (sin flags)  instala deps si faltan y levanta next dev en 3000
+  --prod       next build y next start en 3000
+  --check      valida prerequisitos y no deja el frontend corriendo
+  --hooks      instala pre-commit y pre-push en este repo
+  --stop       detiene solo el frontend que arrancó este script
+EOF
+}
+
+port_open() {
+  timeout 1 bash -c "echo >/dev/tcp/127.0.0.1/${FRONT_PORT}" >/dev/null 2>&1
+}
+
+front_healthy() {
+  curl -sf --max-time 3 -o /dev/null "http://127.0.0.1:${FRONT_PORT}/"
+}
+
+our_pid_running() {
+  [[ -f "$PID_FILE" ]] || return 1
+  local pid
+  pid="$(cat "$PID_FILE")"
+  [[ "$pid" =~ ^[0-9]+$ ]] || return 1
+  kill -0 "$pid" >/dev/null 2>&1
+}
+
+node_major_ok() {
+  local version major minor
+  version="$(node -p 'process.versions.node')"
+  major="${version%%.*}"
+  minor="$(printf '%s' "$version" | cut -d. -f2)"
+  if (( major > 22 )); then
+    return 0
+  fi
+  if (( major == 22 && minor >= 12 )); then
+    return 0
+  fi
+  echo "Node ${version} no sirve. Hace falta >=22.12.0." >&2
+  return 1
+}
+
+pnpm_major_ok() {
+  local version major
+  version="$(pnpm --version)"
+  major="${version%%.*}"
+  if (( major >= 10 )); then
+    return 0
+  fi
+  echo "pnpm ${version} no sirve. Hace falta >=10." >&2
+  return 1
+}
+
+ensure_toolchain() {
+  command -v node >/dev/null
+  command -v pnpm >/dev/null
+  command -v curl >/dev/null
+  node_major_ok
+  pnpm_major_ok
+}
+
+ensure_deps() {
+  if [[ ! -d "${ROOT}/node_modules" ]]; then
+    pnpm install --frozen-lockfile
+  fi
+}
+
+ensure_env_file() {
+  if [[ ! -f "${ROOT}/.env.local" ]]; then
+    cp "${ROOT}/.env.example" "${ROOT}/.env.local"
+  fi
+  # Solo la URL pública de la API; no imprimir el resto de .env.local.
+  local api_url
+  api_url="$(grep -E '^[[:space:]]*NEXT_PUBLIC_API_URL=' "${ROOT}/.env.local" | tail -n 1 | sed -E 's/^[[:space:]]*NEXT_PUBLIC_API_URL=//' || true)"
+  if [[ -z "$api_url" ]]; then
+    api_url="(sin NEXT_PUBLIC_API_URL; el código usa su default)"
+  fi
+  echo "Frontend usará NEXT_PUBLIC_API_URL=${api_url}"
+  echo "Este script no arranca el backend. La API local del otro repo escucha en 8011."
+}
+
+install_hooks() {
+  local pre_commit_bin=""
+  if command -v pre-commit >/dev/null 2>&1; then
+    pre_commit_bin="$(command -v pre-commit)"
+  elif python3 -m pre_commit --version >/dev/null 2>&1; then
+    python3 -m pre_commit install
+    python3 -m pre_commit install --hook-type pre-push
+    echo "Hooks pre-commit y pre-push instalados."
+    return 0
+  else
+    # Repo-local tool: this frontend has no Python venv of its own.
+    mkdir -p "${ROOT}/.local"
+    python3 -m venv "${ROOT}/.local/pre-commit-venv"
+    "${ROOT}/.local/pre-commit-venv/bin/pip" install -q pre-commit
+    pre_commit_bin="${ROOT}/.local/pre-commit-venv/bin/pre-commit"
+  fi
+  "$pre_commit_bin" install
+  "$pre_commit_bin" install --hook-type pre-push
+  echo "Hooks pre-commit y pre-push instalados."
+}
+
+stop_front() {
+  if ! our_pid_running; then
+    rm -f "$PID_FILE"
+    echo "No hay frontend local arrancado por init.test."
+    return 0
+  fi
+  local pid
+  pid="$(cat "$PID_FILE")"
+  # next deja hijos; el grupo del proceso cubre el árbol que arrancó este script.
+  kill -- "-${pid}" >/dev/null 2>&1 || kill "$pid" >/dev/null 2>&1 || true
+  for _ in $(seq 1 25); do
+    if ! kill -0 "$pid" >/dev/null 2>&1; then
+      break
+    fi
+    sleep 0.2
+  done
+  if kill -0 "$pid" >/dev/null 2>&1; then
+    kill -9 -- "-${pid}" >/dev/null 2>&1 || kill -9 "$pid" >/dev/null 2>&1 || true
+  fi
+  rm -f "$PID_FILE"
+  echo "Frontend local detenido."
+}
+
+check_only() {
+  ensure_toolchain
+  if port_open && ! our_pid_running; then
+    echo "El puerto ${FRONT_PORT} ya está ocupado por otro proceso." >&2
+    exit 1
+  fi
+  echo "Check frontend OK. Puerto previsto ${FRONT_PORT}."
+}
+
+start_front() {
+  mkdir -p "$STATE_DIR"
+  ensure_toolchain
+  if our_pid_running && front_healthy; then
+    echo "Frontend local ya está en http://127.0.0.1:${FRONT_PORT}/"
+    return 0
+  fi
+  if port_open; then
+    echo "El puerto ${FRONT_PORT} ya está ocupado." >&2
+    exit 1
+  fi
+
+  ensure_deps
+  ensure_env_file
+
+  if [[ "$MODE" == "prod" ]]; then
+    pnpm build
+    # setsid: --stop puede cortar el grupo sin matar otros next del usuario.
+    # pnpm forwards a literal "--" to Next, which then treats --port as a directory.
+    setsid pnpm exec next start --port "$FRONT_PORT" >"$LOG_FILE" 2>&1 &
+  else
+    setsid pnpm exec next dev --port "$FRONT_PORT" >"$LOG_FILE" 2>&1 &
+  fi
+  echo $! >"$PID_FILE"
+
+  for _ in $(seq 1 60); do
+    if front_healthy; then
+      echo "Frontend local en http://127.0.0.1:${FRONT_PORT}/"
+      return 0
+    fi
+    if ! our_pid_running; then
+      echo "El frontend terminó al arrancar. Revisa ${LOG_FILE}." >&2
+      exit 1
+    fi
+    sleep 0.5
+  done
+  echo "El frontend no respondió en http://127.0.0.1:${FRONT_PORT}/. Revisa ${LOG_FILE}." >&2
+  exit 1
+}
+
+case "${1:-}" in
+  "") MODE="dev"; start_front ;;
+  --prod) MODE="prod"; start_front ;;
+  --check) check_only ;;
+  --hooks) install_hooks ;;
+  --stop) stop_front ;;
+  -h|--help) usage ;;
+  *)
+    usage >&2
+    exit 1
+    ;;
+esac

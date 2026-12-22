@@ -4,7 +4,7 @@ Sitio del portafolio. Gestor de paquetes: **pnpm** (lockfile `pnpm-lock.yaml`).
 
 ## Requisitos
 
-- Node.js 20+
+- Node.js 22.12+ (`engines` en `package.json`; Vitest 5 no instala en Node 20)
 - [pnpm](https://pnpm.io/installation) 10+ (o `corepack enable` y usar la versión de `packageManager` en `package.json`)
 
 ## Desarrollo local
@@ -15,7 +15,15 @@ pnpm install
 pnpm dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000).
+Arranque local automatizado, solo este repo (no levanta el backend ni Coolify):
+
+```bash
+./init.test --check
+./init.test
+./init.test --stop
+```
+
+Abre [http://localhost:3000](http://localhost:3000). Hooks: `./init.test --hooks`. Detalle en [docs/ci-coolify.md](docs/ci-coolify.md).
 
 Variables: copia [`.env.example`](.env.example) a `.env.local`. Mínimo:
 
