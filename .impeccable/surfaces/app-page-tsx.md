@@ -7,10 +7,10 @@ related_targets: ["app/pages/Home.tsx","components/hero/HeroSection.tsx"]
 
 # Surface brief — Home (`/`)
 
-Mode: Experience  
-Scope: Full home portfolio surface (hero → services → status → activity → missions → contact → footer → chat chrome)  
-Audience: Prospects evaluating Buildforge for hire  
-Job: Let real work lead; make contact/hire obvious  
+Mode: Experience
+Scope: Full home portfolio surface (hero → services → status → activity → missions → contact → footer → chat chrome)
+Audience: Prospects evaluating Buildforge for hire
+Job: Let real work lead; make contact/hire obvious
 Constraints: Brand Buildforge / `</BUILDFORGE>`; projects from API only; no invented metrics/clients; chat + consent stay; Spanish UI copy unless site-config says otherwise.
 
 ## Direction contract

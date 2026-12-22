@@ -84,4 +84,3 @@ describe('esFueraDeAlcance', () => {
     expect(MENSAJE_FUERA_DE_ALCANCE).toMatch(/cotizaciones/);
   });
 });
-
