@@ -7,15 +7,18 @@ interface FeaturedMission3dShowcaseProps {
   readonly tituloMision?: string;
 }
 
-function MarcoDemo({ children }: Readonly<{ children: ReactNode }>) {
+function MarcoDemo({
+  titulo,
+  children,
+}: Readonly<{ titulo: string; children: ReactNode }>) {
   return (
-    <div className="foundry-plate relative w-full overflow-hidden border-foundry-brass/50">
-      <div className="flex items-center justify-between gap-2 border-b border-foundry-seam bg-foundry-chrome/80 px-3 py-2 sm:px-4">
-        <p className="font-mono text-[10px] tracking-widest text-foundry-brass sm:text-xs">
-          GUÍA 3D · SPEND$AVE
+    <div className="forge-card relative w-full overflow-hidden">
+      <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] bg-white/[0.03] px-3 py-2 sm:px-4">
+        <p className="font-mono text-xs text-foundry-brass">
+          Guía 3D · {titulo}
         </p>
         <span className="hidden font-mono text-[10px] text-foundry-type-dim sm:inline">
-          LIVE
+          En vivo
         </span>
       </div>
       {/* Mobile needs extra height so the demo's fixed bottom controls aren't clipped inside the iframe. */}
@@ -61,14 +64,14 @@ export default function FeaturedMission3dShowcase({
 
   return (
     <div ref={contenedorRef} className="flex h-full flex-col gap-3">
-      <MarcoDemo>
+      <MarcoDemo titulo={tituloMision}>
         {!demoLista ? (
           <div
             className="flex h-full flex-col items-center justify-center bg-foundry-chrome p-6 text-center"
             aria-busy="true"
           >
-            <span className="font-mono text-xs tracking-widest text-foundry-brass">
-              Preparando molde 3D…
+            <span className="font-mono text-xs text-foundry-brass">
+              Preparando la guía 3D…
             </span>
           </div>
         ) : null}

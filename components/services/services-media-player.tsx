@@ -32,8 +32,8 @@ function PlaceholderMedia() {
       role="img"
       aria-label="Material promocional próximamente"
     >
-      <p className="font-mono text-xs tracking-widest text-foundry-brass">
-        MEDIA EN PREPARACIÓN
+      <p className="font-mono text-xs text-foundry-brass">
+        Material en preparación
       </p>
       <p className="mt-2 text-sm text-foundry-type-dim">
         Video e imagen de servicios próximamente

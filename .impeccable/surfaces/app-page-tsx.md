@@ -8,29 +8,29 @@ related_targets: ["app/pages/Home.tsx","components/hero/HeroSection.tsx"]
 # Surface brief — Home (`/`)
 
 Mode: Experience
-Scope: Full home portfolio surface (hero → services → status → activity → missions → contact → footer → chat chrome)
-Audience: Prospects evaluating Buildforge for hire
-Job: Let real work lead; make contact/hire obvious
-Constraints: Brand Buildforge / `</BUILDFORGE>`; projects from API only; no invented metrics/clients; chat + consent stay; Spanish UI copy unless site-config says otherwise.
+Scope: Home pública de Buildforge. El usuario pidió adaptar el diseño de `buildforge_portafolio_de_abel_serra_zambrano.html`.
+Audience: Prospectos que evalúan contratar a Buildforge.
+Job: Ver el catálogo real y llegar a contacto.
+Constraints: Marca Buildforge; proyectos solo desde la API; stills por título/URL; chat y consentimiento se quedan; redes y correo salen de site-config; sin métricas inventadas.
 
 ## Direction contract
 
-THESIS: Buildforge is a foundry pattern shop — each mission is a wooden pattern ready to cast into a durable product; refuse the centered cyber-neon hero with glitch clones and icon-card grids.
+THESIS: El portafolio se lee como un tablero de forja oscuro — rejilla, naranja de fragua y una terminal de despliegue — y rechaza el banco de patrones de madera con latón.
 
-OWN-WORLD: Warm foundry dark (`#2a2218` ground, `#1c1710` chrome, `#c9a227` brass, `#e8dcc8` type, `#5c4a2e` seams). Pattern-wood plates, sand-mold texture, brass registration marks, fixed-scale project plates. Soft offset shadows with blur (not hard neobrutal blocks). Display type with workshop character (self-hosted; not Orbitron/Geist/Inter/Space Grotesk). Mono only for plate IDs and measurements.
+OWN-WORLD: Fondo obsidiana `#0a0a0c`, superficie `#111116`, acento fragua `#f97316`, acento eléctrico `#38bdf8`, texto zinc. Inter para lectura y titulares; JetBrains Mono para terminal, chips y metadatos. Tarjetas redondeadas con borde fino y hover naranja.
 
-STORY: Visitor sees craft before claim — a 1:1 pattern of the studio’s work — believes Buildforge makes software like durable castings, and acts by opening missions or requesting a quote.
+STORY: El visitante entiende que Buildforge lleva una idea a producción, recorre misiones reales con su captura y escribe o abre el chat.
 
-FIRST VIEWPORT: Match `.impeccable/mocks/decision/assigned.html`: top nav with `</BUILDFORGE>` + section links; left vertical rail “PATRÓN · FUNDICIÓN · FORMA → PRODUCTO”; center large pattern plate (PAT-001) with dashed register; right copy stack Buildforge + one sentence + brass CTA “Ver misiones”; right column three fixed-scale plates teasing featured/services/contact. No TypeAnimation loop, no cyan/magenta glitch clones, no scan-frame pulse.
+FIRST VIEWPORT: Nav fija translúcida con marca, enlaces y estado de disponibilidad. Hero a dos columnas: titular y pitch de site-config a la izquierda, terminal de pipeline a la derecha. Acciones Ver proyectos y Hablemos.
 
-FORM: Foundry Pattern Shop (grounded #7). seed:c1d45b1dfa78359a. Raises: billing-rank density on mission grid; fixed-scale plate registration; one teach-diagram in services; paced density (dense → quiet → anchored close).
+FORM: Referencia fijada por el usuario (HTML de forja). seed: none (pinned brief, no roll).
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.
 
 ## Signature interaction
 
-On scroll into missions, plates settle onto a shared baseline with a short register “click” (opacity/transform ease-out-expo); reduced-motion = already registered.
+La terminal del hero escribe el pipeline línea a línea y se puede reiniciar. Con movimiento reducido las líneas aparecen de una vez.
 
 ## Untouched behavior
 
-API projects, GitHub activity data, chat widget flows, analytics consent, CSRF/auth if any, site-config env brand strings.
+Catálogo API, stills de misión, actividad GitHub, chat, consentimiento de analytics, textos de marca por env.

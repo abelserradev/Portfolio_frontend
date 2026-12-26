@@ -11,18 +11,6 @@ import {
 } from '@/lib/mission-presentation';
 import { obtenerImagenMision } from '@/lib/mission-images';
 
-function padPlateId(n: number): string {
-  return `PAT-${String(n).padStart(3, '0')}`;
-}
-
-function claseBordePlaca(destacada: boolean, enLayoutDestacado: boolean): string {
-  if (!destacada) {
-    return '';
-  }
-  const span = enLayoutDestacado ? '' : 'md:col-span-2 lg:col-span-3';
-  return `border-foundry-brass/70 ${span}`.trim();
-}
-
 function subscribeReducedMotion(onChange: () => void): () => void {
   const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
   mq.addEventListener('change', onChange);
@@ -33,7 +21,6 @@ function getReducedMotionSnapshot(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-/** Prefer reduced-motion via store so we never setState synchronously inside an effect. */
 function usePrefersReducedMotion(): boolean {
   return useSyncExternalStore(
     subscribeReducedMotion,
@@ -42,37 +29,32 @@ function usePrefersReducedMotion(): boolean {
   );
 }
 
+/** Tarjeta de misión: la captura sale del catálogo, nunca de un mapa por id. */
 export default function MissionCard({
   mission,
   destacada = false,
   enLayoutDestacado = false,
-  plateIndex = 1,
 }: {
   readonly mission: PortfolioProject;
   readonly destacada?: boolean;
-  /** Cuando la tarjeta va junto al visor 3D, no ocupar todo el ancho del grid. */
   readonly enLayoutDestacado?: boolean;
-  readonly plateIndex?: number;
 }) {
   const visitUrl = obtenerUrlRedirectVisita(mission.id);
   const tecnologias = (mission.tech_stack ?? '')
     .split(',')
     .map((t) => t.trim())
     .filter(Boolean);
-  const hayUrlPublica = Boolean(
-    mission.live_url && mission.live_url.trim().length > 0,
-  );
+  const hayUrlPublica = Boolean(mission.live_url && mission.live_url.trim().length > 0);
   const status = normalizarStatusProyecto(mission.status);
   const etiqueta = obtenerEtiquetaMision(status, hayUrlPublica);
   const subtitulo = obtenerSubtituloMision(status);
   const cta = obtenerTextoCtaMision(status, hayUrlPublica);
-  // Badge visual comes from mission-presentation; keep plate chrome foundry-only here.
-  const badgeFoundry = etiqueta.claseBadge;
   const plateRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
   const [plateVisible, setPlateVisible] = useState(false);
   const registered = prefersReducedMotion || plateVisible;
   const imagenMision = obtenerImagenMision(mission);
+  const spanDestacada = destacada && !enLayoutDestacado ? 'md:col-span-2 lg:col-span-3' : '';
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -96,17 +78,12 @@ export default function MissionCard({
   return (
     <article
       ref={plateRef}
-      className={`foundry-plate foundry-plate-register foundry-mission-plate group relative flex h-full flex-col overflow-hidden p-4 sm:p-5 ${
+      className={`forge-card foundry-mission-plate group flex h-full flex-col overflow-hidden p-5 ${
         registered ? 'is-registered' : 'is-unsettled'
-      } ${claseBordePlaca(destacada, enLayoutDestacado)}`}
+      } ${spanDestacada} ${destacada ? 'border-foundry-brass/40' : ''}`}
     >
-      <div className="absolute left-2 top-2 z-20 h-2 w-2 border border-foundry-brass/80" aria-hidden />
-      <div className="absolute right-2 top-2 z-20 h-2 w-2 border border-foundry-brass/80" aria-hidden />
-      <div className="absolute bottom-2 left-2 z-20 h-2 w-2 border border-foundry-brass/80" aria-hidden />
-      <div className="absolute bottom-2 right-2 z-20 h-2 w-2 border border-foundry-brass/80" aria-hidden />
-
       {imagenMision ? (
-        <div className="relative mb-3 aspect-[16/10] w-full overflow-hidden border border-foundry-seam bg-foundry-chrome">
+        <div className="relative mb-4 aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.06] bg-foundry-chrome">
           {/* Catalog stills are local fallbacks or absolute API URLs */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -117,22 +94,17 @@ export default function MissionCard({
         </div>
       ) : null}
 
-      <div className="mb-3 flex items-start justify-between gap-3">
-        <span className="foundry-plate-id">{padPlateId(plateIndex)}</span>
-        <span
-          className={`w-fit shrink-0 border px-2 py-0.5 font-mono text-[10px] tracking-wide ${badgeFoundry}`}
-        >
+      <div className="mb-3">
+        <span className={`inline-flex w-fit rounded-md border px-2 py-0.5 font-mono text-[10px] tracking-wide ${etiqueta.claseBadge}`}>
           {etiqueta.texto}
         </span>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-        <h3 className="min-w-0 wrap-break-word font-display text-xl text-foundry-type-bright transition-colors group-hover:text-foundry-brass sm:text-2xl">
-          {mission.title}
-        </h3>
-      </div>
+      <h3 className="text-xl font-bold text-white transition-colors group-hover:text-foundry-brass sm:text-2xl">
+        {mission.title}
+      </h3>
       {subtitulo ? (
-        <p className="mt-1 text-xs text-foundry-brass/90">{subtitulo}</p>
+        <p className="mt-1 text-xs text-foundry-brass">{subtitulo}</p>
       ) : null}
       <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-foundry-type-mute sm:line-clamp-4">
         {mission.description}
@@ -141,29 +113,24 @@ export default function MissionCard({
         {tecnologias.map((tech) => (
           <span
             key={tech}
-            className="border border-foundry-seam bg-foundry-chrome/60 px-2 py-0.5 font-mono text-[10px] text-foundry-type-mute"
+            className="rounded-md bg-white/5 px-2.5 py-1 font-mono text-xs text-foundry-type"
           >
             {tech}
           </span>
         ))}
       </div>
-      <div className="mt-auto flex flex-col gap-3 pt-5 sm:flex-row sm:items-end sm:justify-between">
-        <span className="font-mono text-[10px] tracking-widest text-foundry-type-dim">
-          ESCALA 1:1
-        </span>
+      <div className="mt-auto flex flex-col gap-3 border-t border-white/[0.06] pt-4 sm:flex-row sm:items-center sm:justify-between">
         {cta.puedeVisitar ? (
           <a
             href={visitUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-mono text-xs text-foundry-brass underline decoration-dotted underline-offset-4 transition-colors hover:text-foundry-type-bright sm:shrink-0"
+            className="text-sm font-semibold text-foundry-brass transition-colors hover:text-white"
           >
             {cta.texto}
           </a>
         ) : (
-          <span className="font-mono text-xs leading-none text-foundry-type-dim sm:shrink-0 sm:text-right">
-            {cta.texto}
-          </span>
+          <span className="text-sm text-foundry-type-dim">{cta.texto}</span>
         )}
       </div>
     </article>
