@@ -20,12 +20,11 @@ export default function FeaturedProductBanner({
   return (
     <section
       id="producto-destacado"
-      className="container mx-auto scroll-mt-28 px-4 pb-4 pt-6 sm:scroll-mt-24 sm:pb-6 sm:pt-8"
+      className="mx-auto max-w-7xl scroll-mt-24 px-5 pb-4 pt-2 sm:px-8 sm:pb-8"
       aria-label="Producto destacado Mobile Gastos"
     >
-      <div className="foundry-plate foundry-plate-register relative p-5 sm:p-8">
-        <span className="foundry-plate-id">PAT · DESTACADA</span>
-        <h2 className="mt-3 font-display text-xl text-foundry-type-bright sm:text-2xl">
+      <div className="forge-card p-6 sm:p-8">
+        <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
           Mobile Gastos · MVP en evolución
         </h2>
         <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-foundry-type-mute sm:text-base">
@@ -41,13 +40,13 @@ export default function FeaturedProductBanner({
           ) : null}
           <a
             href="#misiones"
-            className="inline-flex justify-center border border-foundry-seam px-5 py-2.5 font-display text-sm uppercase tracking-wider text-foundry-type-mute transition-colors hover:border-foundry-brass hover:text-foundry-brass"
+            className="inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
           >
-            Ver misión destacada
+            Ver proyecto destacado
           </a>
           <a
             href={earlyAdopterHref}
-            className="inline-flex justify-center border border-foundry-brass/50 bg-foundry-brass/10 px-5 py-2.5 font-display text-sm uppercase tracking-wider text-foundry-brass transition-colors hover:bg-foundry-brass/20"
+            className="inline-flex items-center justify-center rounded-xl border border-foundry-brass/40 bg-foundry-brass/10 px-6 py-3 text-sm font-semibold text-foundry-brass transition-colors hover:bg-foundry-brass/20"
           >
             Early adopter
           </a>

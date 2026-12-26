@@ -72,13 +72,13 @@ export default function AnalyticsConsentBanner() {
       role="dialog"
       aria-labelledby="analytics-consent-title"
       aria-describedby="analytics-consent-desc"
-      className="fixed inset-x-0 bottom-0 z-[60] border-t border-foundry-seam bg-foundry-chrome p-4 shadow-[0_-8px_28px_rgba(14,10,6,0.45)] sm:p-5"
+      className="fixed inset-x-0 bottom-0 z-[60] border-t border-white/[0.06] bg-foundry-chrome/95 p-4 shadow-[0_-12px_32px_-18px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:p-5"
     >
-      <div className="container mx-auto flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0 flex-1">
           <p
             id="analytics-consent-title"
-            className="font-display text-xs tracking-widest text-foundry-brass"
+            className="text-xs font-semibold text-foundry-brass"
           >
             Privacidad · analytics
           </p>
@@ -90,18 +90,18 @@ export default function AnalyticsConsentBanner() {
             portfolio. No vendemos datos. Puedes rechazar y seguir navegando con normalidad.
           </p>
         </div>
-        <div className="flex shrink-0 flex-wrap gap-2">
+        <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
           <button
             type="button"
             onClick={rechazar}
-            className="border border-foundry-seam px-4 py-2 font-display text-xs uppercase tracking-wider text-foundry-type-mute transition-colors hover:border-foundry-type-dim hover:bg-foundry-ground"
+            className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-foundry-type transition-colors hover:bg-white/10"
           >
             Rechazar
           </button>
           <button
             type="button"
             onClick={aceptar}
-            className="foundry-cta !py-2 !text-xs"
+            className="foundry-cta !py-2 !text-sm"
           >
             Aceptar
           </button>

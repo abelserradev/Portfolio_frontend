@@ -6,12 +6,13 @@ export default function CodeFooter() {
   const { brandName } = obtenerConfigMarca();
 
   return (
-    <footer className="mt-8 w-full border-t border-foundry-seam bg-foundry-chrome px-5 py-5 sm:mt-12 sm:px-7">
-      <div className="container mx-auto flex min-w-0 flex-col items-center justify-between gap-3 font-mono text-[11px] text-foundry-type-dim md:flex-row md:text-xs">
-        <span>REGISTER · FIXED SCALE</span>
-        <span className="text-center">
-          © {new Date().getFullYear()} {brandName} · buildforge.work
+    <footer className="relative z-10 border-t border-white/[0.06] bg-foundry-ground/60 px-5 py-8 sm:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 font-mono text-xs text-foundry-type-dim sm:flex-row">
+        <span>
+          <span className="font-semibold text-white">buildforge.work</span>
+          {' '}— {brandName}
         </span>
+        <span>© {new Date().getFullYear()} {brandName}</span>
       </div>
     </footer>
   );

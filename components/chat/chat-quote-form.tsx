@@ -127,7 +127,7 @@ export function ChatQuoteForm({
               name="canal"
               checked={formulario.canal === 'email'}
               onChange={() => onChange('canal', 'email')}
-              className="h-4 w-4 accent-[#c9a227]"
+              className="h-4 w-4 accent-[#f97316]"
             />
             <span className="text-sm text-foundry-type">Correo</span>
           </label>
@@ -137,7 +137,7 @@ export function ChatQuoteForm({
               name="canal"
               checked={formulario.canal === 'whatsapp'}
               onChange={() => onChange('canal', 'whatsapp')}
-              className="h-4 w-4 accent-[#c9a227]"
+              className="h-4 w-4 accent-[#f97316]"
             />
             <span className="text-sm text-foundry-type">WhatsApp</span>
           </label>

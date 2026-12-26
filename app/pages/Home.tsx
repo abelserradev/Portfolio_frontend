@@ -13,12 +13,16 @@ import { SectionBoundary } from '@/components/errors/section-boundary';
 export default function Home() {
   return (
     <div className="relative min-h-screen text-foundry-type">
+      {/* El fondo de rejilla vive detrás del contenido, sin capturar clics. */}
       <FoundryBackground />
       <Navbar />
       <div className="overflow-x-hidden">
         <main>
           <HeroSection />
           <FeaturedBannerSlot />
+          <SectionBoundary section="misiones">
+            <MissionGrid />
+          </SectionBoundary>
           <SectionBoundary section="servicios">
             <BuildforgeServicesSection />
           </SectionBoundary>
@@ -28,12 +32,9 @@ export default function Home() {
           <SectionBoundary section="actividad GitHub">
             <ActivityGraph />
           </SectionBoundary>
-          <SectionBoundary section="misiones">
-            <MissionGrid />
-          </SectionBoundary>
           <section
             id="contacto"
-            className="scroll-mt-24"
+            className="scroll-mt-24 pb-24"
             aria-label="Contacto"
           >
             <RetroContactCard />

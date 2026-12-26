@@ -11,28 +11,22 @@ export default function BuildforgeServicesSection() {
   return (
     <section
       id="servicios"
-      className="container mx-auto scroll-mt-28 px-4 py-16 sm:scroll-mt-24 sm:py-20"
+      className="scroll-mt-24 border-t border-white/[0.05] px-5 py-20 sm:px-8 sm:py-24"
       aria-label="Servicios de software Buildforge"
     >
-      <div className="mx-auto max-w-4xl">
-        <h2 className="text-center font-display text-2xl tracking-wide text-foundry-type-bright sm:text-3xl">
-          {marca.brandTagline}
+      <div className="mx-auto max-w-7xl">
+        <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          Servicios
         </h2>
-        <p className="mx-auto mt-4 max-w-[65ch] text-center text-sm leading-relaxed text-foundry-type-mute sm:text-base">
+        <p className="mt-3 max-w-2xl leading-relaxed text-foundry-type-mute">
           {marca.brandPitch}
         </p>
 
         <ProcessTeachDiagram />
 
-        <ul className="mx-auto mt-10 max-w-2xl space-y-2 border-t border-foundry-seam pt-8">
+        <ul className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
           {marca.servicesList.map((servicio) => (
-            <li
-              key={servicio}
-              className="flex items-baseline gap-3 border-b border-foundry-seam/60 py-2.5 text-sm text-foundry-type sm:text-base"
-            >
-              <span className="foundry-plate-id shrink-0" aria-hidden>
-                ◆
-              </span>
+            <li key={servicio} className="forge-card p-6 text-base font-medium text-white">
               {servicio}
             </li>
           ))}
@@ -46,14 +40,14 @@ export default function BuildforgeServicesSection() {
           />
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+        <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
           <a href="#misiones" className="foundry-cta">
             Ver proyectos
           </a>
           <button
             type="button"
             onClick={() => dispararAbrirChat({ intent: 'cotizacion' })}
-            className="inline-flex justify-center border border-foundry-brass/70 bg-transparent px-6 py-2.5 font-display text-sm uppercase tracking-wider text-foundry-brass transition-colors hover:bg-foundry-brass/10"
+            className="inline-flex justify-center rounded-xl border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
           >
             Solicitar cotización
           </button>
