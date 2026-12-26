@@ -59,7 +59,7 @@ describe('obtenerTextoCtaMision', () => {
   it('mvp con URL usa copy de demo', () => {
     const r = obtenerTextoCtaMision('mvp_active', true);
     expect(r.puedeVisitar).toBe(true);
-    expect(r.texto).toContain('DEMO');
+    expect(r.texto).toBe('Probar demo web');
   });
 });
 

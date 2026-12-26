@@ -8,9 +8,9 @@ export function ChatIntroPanel({
 }) {
   return (
     <div className="flex flex-col items-center text-center">
-      <div className="relative mb-3 flex w-full max-w-[220px] flex-col items-center gap-3 border border-foundry-seam bg-foundry-chrome p-4">
+      <div className="relative mb-3 flex w-full max-w-[220px] flex-col items-center gap-3 rounded-2xl border border-white/10 bg-foundry-chrome p-4">
         <AssistantAvatar size={72} />
-        <span className="foundry-plate-id">Asistente de taller</span>
+        <span className="font-mono text-xs text-foundry-brass">Asistente Buildforge</span>
       </div>
       <p className="mb-1 font-display text-base font-medium text-foundry-type-bright">
         Hola, soy tu asistente BuildForge
@@ -29,7 +29,7 @@ export function ChatIntroPanel({
             key={s}
             type="button"
             onClick={() => onSugerencia(s)}
-            className="border border-foundry-seam bg-foundry-chrome px-3 py-2.5 text-left text-sm text-foundry-type transition-colors hover:border-foundry-brass/60 hover:bg-foundry-ground focus:outline-none focus-visible:ring-2 focus-visible:ring-foundry-brass"
+            className="rounded-xl border border-white/10 bg-foundry-chrome px-3 py-2.5 text-left text-sm text-foundry-type transition-colors hover:border-foundry-brass/60 hover:bg-foundry-ground focus:outline-none focus-visible:ring-2 focus-visible:ring-foundry-brass"
           >
             {s}
           </button>

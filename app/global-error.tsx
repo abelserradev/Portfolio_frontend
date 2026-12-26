@@ -19,28 +19,29 @@ export default function GlobalError({
     <html lang="es">
       <body
         className="min-h-screen antialiased"
-        style={{ background: '#2a2218', color: '#e8dcc8' }}
+        style={{ background: '#0a0a0c', color: '#e4e4e7' }}
       >
         <div className="flex min-h-screen flex-col items-center justify-center px-4">
           <div
             className="max-w-md p-8 text-center"
             style={{
-              border: '1px solid #5c4a2e',
-              background: '#1c1710',
-              boxShadow: '6px 10px 28px rgba(14, 10, 6, 0.55)',
+              border: '1px solid #27272a',
+              background: '#111116',
+              borderRadius: '16px',
+              boxShadow: '0 12px 32px -18px rgba(0, 0, 0, 0.7)',
             }}
           >
-            <h1 className="text-xl font-semibold" style={{ color: '#f3ead8' }}>
+            <h1 className="text-xl font-semibold" style={{ color: '#fafafa' }}>
               Buildforge no pudo iniciarse
             </h1>
-            <p className="mt-2 text-sm" style={{ color: '#c4b49a' }}>
+            <p className="mt-2 text-sm" style={{ color: '#a1a1aa' }}>
               Recarga la página. Si persiste, prueba más tarde.
             </p>
             <button
               type="button"
               onClick={reset}
               className="mt-6 px-4 py-2 text-sm font-semibold uppercase tracking-wide"
-              style={{ background: '#c9a227', color: '#1c1710' }}
+              style={{ background: '#f97316', color: '#ffffff', borderRadius: '12px' }}
             >
               Reintentar
             </button>

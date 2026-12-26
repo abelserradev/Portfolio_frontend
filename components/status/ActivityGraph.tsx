@@ -4,8 +4,8 @@ import { Tooltip } from 'react-tooltip';
 import { useGithubActivity } from '@/hooks/useGithub';
 
 const levelColors = [
-  'bg-[#241c14]',
-  'bg-foundry-seam',
+  'bg-[#1c1c24]',
+  'bg-[#3f3f46]',
   'bg-foundry-brass-deep',
   'bg-foundry-brass',
 ];
@@ -17,15 +17,15 @@ export default function ActivityGraph() {
   ));
 
   return (
-    <section className="container mx-auto px-4 py-12 sm:py-14">
-      <h2 className="mb-10 text-center font-display text-xl tracking-wide text-foundry-type-bright sm:mb-12 sm:text-2xl">
-        Ritmo de taller
+    <section className="mx-auto max-w-7xl border-t border-white/[0.05] px-5 py-20 sm:px-8">
+      <h2 className="mb-10 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        Actividad en GitHub
       </h2>
       <div className="pb-4">
         <div className="flex w-full justify-center gap-2 sm:gap-1">
           {activity.months.map((month, monthIndex) => (
-            <div key={month} className="flex flex-col items-center gap-1">
-              <span className="mb-2 font-mono text-[10px] text-foundry-type-dim">
+            <div key={month} className="flex min-w-9 flex-col items-center gap-1">
+              <span className="mb-2 whitespace-nowrap font-mono text-[10px] text-foundry-type-dim">
                 {month}
               </span>
               <div className="flex flex-col gap-1">

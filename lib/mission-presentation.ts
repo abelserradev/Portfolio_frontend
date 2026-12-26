@@ -75,12 +75,12 @@ export function obtenerTextoCtaMision(
   hayUrlPublica: boolean,
 ): { readonly texto: string; readonly puedeVisitar: boolean } {
   if (!hayUrlPublica) {
-    return { texto: '> En proceso de deploy', puedeVisitar: false };
+    return { texto: 'En proceso de deploy', puedeVisitar: false };
   }
   if (status === 'mvp_active') {
-    return { texto: '> PROBAR DEMO WEB', puedeVisitar: true };
+    return { texto: 'Probar demo web', puedeVisitar: true };
   }
-  return { texto: '> ACCEDER A MISIÓN', puedeVisitar: true };
+  return { texto: 'Ver proyecto', puedeVisitar: true };
 }
 
 export function obtenerEnlaceEarlyAdopter(): string {
