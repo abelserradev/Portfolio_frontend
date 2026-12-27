@@ -1,13 +1,16 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Mail } from 'lucide-react';
+import { enviarContacto } from '@/lib/contact-api';
 import {
   obtenerConfigContacto,
   obtenerConfigMarca,
   obtenerEnlacesSociales,
   type CanalContactoVisual,
 } from '@/lib/site-config';
+
+const CORREO_VISITANTE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function IconoGithubMarca(props: Readonly<{ size?: number; className?: string }>) {
   const { size = 20, className } = props;
@@ -54,16 +57,20 @@ function etiquetaVisible(canal: CanalContactoVisual, url: string): string {
   return url.replace(/^https?:\/\//, '');
 }
 
-/** Contacto real: redes de site-config y un correo que abre el cliente de mail. */
+/** Contacto real: redes de site-config y el formulario que entrega el mensaje. */
 export default function RetroContactCard() {
   const marca = obtenerConfigMarca();
   const contacto = obtenerConfigContacto();
   const socialLinks = obtenerEnlacesSociales(contacto);
   const [aviso, setAviso] = useState('');
+  const [enviando, setEnviando] = useState(false);
+  const envioEnCurso = useRef(false);
 
-  function abrirCorreo(evento: FormEvent<HTMLFormElement>) {
+  async function enviarFormulario(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
-    const datos = new FormData(evento.currentTarget);
+    if (envioEnCurso.current) return;
+    const form = evento.currentTarget;
+    const datos = new FormData(form);
     const nombre = String(datos.get('nombre') ?? '').trim();
     const correo = String(datos.get('correo') ?? '').trim();
     const asunto = String(datos.get('asunto') ?? '').trim();
@@ -72,10 +79,29 @@ export default function RetroContactCard() {
       setAviso('Completa nombre, correo, asunto y mensaje.');
       return;
     }
-    const cuerpo = `Nombre: ${nombre}\nCorreo: ${correo}\n\n${mensaje}`;
-    const destino = `mailto:${contacto.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
-    window.location.href = destino;
-    setAviso('Se abrió tu cliente de correo. El mensaje no se envía solo.');
+    if (!CORREO_VISITANTE.test(correo)) {
+      setAviso('El correo no es válido.');
+      return;
+    }
+    envioEnCurso.current = true;
+    setEnviando(true);
+    setAviso('');
+    try {
+      await enviarContacto({
+        name: nombre,
+        email: correo,
+        subject: asunto,
+        message: mensaje,
+      });
+      form.reset();
+      setAviso('Mensaje enviado.');
+    } catch {
+      // El visitante no debe leer que el correo llegó si la API falló
+      setAviso('No se pudo enviar el mensaje.');
+    } finally {
+      envioEnCurso.current = false;
+      setEnviando(false);
+    }
   }
 
   return (
@@ -114,11 +140,11 @@ export default function RetroContactCard() {
         </div>
       </div>
 
-      <form onSubmit={abrirCorreo} className="forge-card space-y-5 p-6 sm:p-8 lg:col-span-7">
+      <form onSubmit={enviarFormulario} noValidate className="forge-card space-y-5 p-6 sm:p-8 lg:col-span-7">
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <label className="block text-xs font-mono text-foundry-type-mute">
             Nombre
-            <input name="nombre" required autoComplete="name" className="mt-2 w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-sm text-white placeholder:text-foundry-type-dim focus:border-foundry-brass focus:outline-none" />
+            <input name="nombre" required maxLength={120} autoComplete="name" className="mt-2 w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-sm text-white placeholder:text-foundry-type-dim focus:border-foundry-brass focus:outline-none" />
           </label>
           <label className="block text-xs font-mono text-foundry-type-mute">
             Correo
@@ -127,14 +153,14 @@ export default function RetroContactCard() {
         </div>
         <label className="block text-xs font-mono text-foundry-type-mute">
           Asunto
-          <input name="asunto" required className="mt-2 w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-sm text-white focus:border-foundry-brass focus:outline-none" />
+          <input name="asunto" required maxLength={160} className="mt-2 w-full rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-sm text-white focus:border-foundry-brass focus:outline-none" />
         </label>
         <label className="block text-xs font-mono text-foundry-type-mute">
           Mensaje
-          <textarea name="mensaje" rows={4} required className="mt-2 w-full resize-none rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-sm text-white focus:border-foundry-brass focus:outline-none" />
+          <textarea name="mensaje" rows={4} required maxLength={4000} className="mt-2 w-full resize-none rounded-xl border border-white/10 bg-black/40 px-4 py-3 text-sm text-white focus:border-foundry-brass focus:outline-none" />
         </label>
-        <button type="submit" className="foundry-cta">
-          Abrir correo
+        <button type="submit" className="foundry-cta" disabled={enviando}>
+          {enviando ? 'Enviando…' : 'Enviar'}
         </button>
         {aviso ? (
           <p className="rounded-xl border border-foundry-brass/30 bg-foundry-brass/10 p-4 text-sm text-foundry-type" role="status">
