@@ -103,12 +103,12 @@ export function obtenerConfigContacto(): SiteContactConfig {
     status:
       process.env.NEXT_PUBLIC_CONTACT_STATUS ??
       'EN LÍNEA // DISPONIBLE PARA PROYECTOS',
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'tucorreo@ejemplo.com',
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'aj_serra@hotmail.com',
     githubFullUrl:
       process.env.NEXT_PUBLIC_GITHUB_URL ?? 'https://github.com/Abelserradev',
     linkedinFullUrl:
       process.env.NEXT_PUBLIC_LINKEDIN_URL ??
-      'https://linkedin.com/in/tuusuario',
+      'https://www.linkedin.com/in/abeljserraz',
     instagramUrl: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? DEFAULT_INSTAGRAM,
   };
 }

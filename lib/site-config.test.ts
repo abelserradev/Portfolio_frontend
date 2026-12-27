@@ -42,6 +42,13 @@ describe('obtenerConfigContacto', () => {
     vi.stubEnv('NEXT_PUBLIC_CONTACT_EMAIL', 'hola@buildforge.work');
     expect(obtenerConfigContacto().email).toBe('hola@buildforge.work');
   });
+
+  it('usa el correo y el LinkedIn de contacto cuando no hay env', () => {
+    vi.unstubAllEnvs();
+    const contacto = obtenerConfigContacto();
+    expect(contacto.email).toBe('aj_serra@hotmail.com');
+    expect(contacto.linkedinFullUrl).toBe('https://www.linkedin.com/in/abeljserraz');
+  });
 });
 
 describe('obtenerEnlacesSociales', () => {
