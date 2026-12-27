@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Anvil, Menu, X } from 'lucide-react';
 import { obtenerConfigContacto, obtenerConfigMarca } from '@/lib/site-config';
 
 const enlacesNav = [
@@ -110,9 +110,8 @@ export default function Navbar() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
           <a href="#inicio" className="flex items-center gap-2.5">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-foundry-brass to-orange-700 text-white shadow-lg shadow-foundry-brass/20">
-              <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-              </svg>
+              {/* El yunque es la marca del taller; las capas se leían como un icono genérico. */}
+              <Anvil className="h-4 w-4" strokeWidth={2.25} aria-hidden />
             </span>
             <span className="flex flex-col leading-none">
               <span className="text-lg font-bold tracking-tight text-white">
